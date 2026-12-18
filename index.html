@@ -284,16 +284,20 @@ function svg(n, watermark=false,bw=false){
  const t=(x,y,text,size,opt={})=>{const f=opt.sans?sans:serif,b=opt.bold?'700':'400';let fs=opt.max?fontSize(text,size,opt.max,opt.bold,f):size;ctx.font=b+' '+fs+'px '+f;const fit=opt.max&&ctx.measureText(text).width>opt.max?' textLength="'+opt.max+'" lengthAdjust="spacingAndGlyphs"':''; const stroke=opt.stroke?' stroke="'+ink+'" stroke-width="1.25" paint-order="stroke fill"':'';a.push('<text x="'+x+'" y="'+y+'" text-anchor="'+(opt.center?'middle':'start')+'" font-family="'+f+'" font-weight="'+b+'" font-size="'+fs+'" fill="'+ink+'"'+stroke+fit+'>'+enc(text)+'</text>');};
  const l=(x,y,u,v,dot=false)=>a.push('<path d="M'+x+' '+y+'L'+u+' '+v+'" stroke="'+(dot?ink:line)+'" stroke-width="2"'+(dot?' stroke-dasharray="3 5"':'')+'/>');
  const rect=(x,y,w,d,r,fill,stroke,sw=1.5)=>a.push(`<rect x="${x}" y="${y}" width="${w}" height="${d}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
- rect(1.5,1.5,1645,h-3,22,'white',ink,3);
- rect(17,17,1614,h-34,10,'none',blue,1);
+ rect(2,2,1644,h-4,7,'white',ink,4);
+ rect(10,10,1628,h-20,0,'none',ink,1.6);
+ rect(34,34,1580,h-68,0,'none',ink,2);
  function flower(x,y,r,color,count){
  a.push(`<g transform="translate(${x} ${y})" fill="none" stroke="${color}" stroke-width="1">`);
  for(let j=0;j<count;j++)a.push(`<ellipse cy="${r*.45}" rx="${r*.22}" ry="${r*.55}" transform="rotate(${360*j/count})"/>`);
  a.push('</g>');}
- for(const [x,y,angle,len] of [[24,9,0,1600],[24,h-9,0,1600],[9,24,90,h-48],[1639,24,90,h-48]]){
- const count=Math.round(len/24),step=len/count;
- for(const d of [-7,7])a.push(`<path transform="translate(${x} ${y}) rotate(${angle})" d="M0 0 ${('q'+step/2+' '+d+' '+step+' 0 q'+step/2+' '+(-d)+' '+step+' 0 ').repeat(Math.floor(count/2))}" fill="none" stroke="${blue}" stroke-width="1"/>`);}
- for(const x of [22,1626])for(const y of [22,h-22])flower(x,y,18,ink,32);
+ for(const [x,y,angle,len] of [[22,22,0,1604],[22,h-22,0,1604],[22,22,90,h-44],[1626,22,90,h-44]]){
+  const count=Math.round(len/28), step=len/count;
+  for(const d of [-18,18]){
+   const braid=Array.from({length:count},(_,i)=>'Q'+((i+.5)*step)+' '+d+' '+((i+1)*step)+' 0').join(' ');
+   a.push('<path transform="translate('+x+' '+y+') rotate('+angle+')" d="M0 0 '+braid+'" fill="none" stroke="'+ink+'" stroke-width="1.8" stroke-linecap="round"/>');
+  }
+ }
  const center={bold:true,center:true};
  t(64,79,'No.   '+n.no,26,{bold:true,sans:true,max:280});
  t(824,102,'SENET',72,center);t(824,143,'(BONO – EMRE MUHARRER SENET)',21,center);
