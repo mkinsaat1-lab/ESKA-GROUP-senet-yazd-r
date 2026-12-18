@@ -316,9 +316,9 @@ function svg(n, watermark=false,bw=false){
  const rows=[ [c?'BORÇLU ŞİRKET':'BORÇLU',n.debtor,n.debtorId,n.address] ];
  if(c)rows.push(['AVAL İÇİNDİR · Borçlu şirket lehine','Şirket yetkilisi: '+upper(n.avalName),n.avalId,n.avalAddress]);
  if(n.guarantor)rows.push(['KEFİL',n.guarantorName,n.guarantorId,n.guarantorAddress]);
- const dh=(h-442)/rows.length;
+ const dh=(h-464)/rows.length;
  rows.forEach(([title,name,id,addr],i)=>{
- const y=420+i*dh, step=Math.min(40,(dh-10)/6), fs=Math.min(23,step*.79);
+ const y=420+i*dh, step=Math.min(40,(dh-16)/6), fs=Math.min(23,step*.79);
  l(64,y,1584,y);
  flower(824,y+dh*.46,Math.min(88,dh*.31),bw?'#dfdfdf':'#dbe5ef',42);
  const field=(k,v,row)=>{t(64,y+row*step,k,fs,{sans:true});t(255,y+row*step,v||'—',fs,{sans:true,max:465})};
@@ -329,7 +329,7 @@ function svg(n, watermark=false,bw=false){
  for(const word of (addr||'—').split(/\s+/)){const v=(parts.at(-1)+' '+word).trim();if(parts.length===1&&parts[0]&&ctx.measureText(v).width>465)parts.push(word);else parts[parts.length-1]=v}
  field('Adres',parts[0],4);if(parts[1])field('',parts[1],5);
  field('Telefon',!i?n.phone:(c&&i===1?n.avalPhone:n.guarantorPhone),parts[1]?6:5);
- for(const x of [910,1265]){const b=y+dh-45;a.push(`<path d="M${x} ${b}h319" stroke="${ink}" stroke-width="1.7"/>`);t(x+159.5,b+31,(x===910?'1':'2')+'. İmza',Math.min(28,fs+4),center)}
+ for(const x of [910,1265]){const b=y+dh-48;a.push(`<path d="M${x} ${b}h319" stroke="${ink}" stroke-width="1.7"/>`);t(x+159.5,b+31,(x===910?'1':'2')+'. İmza',Math.min(28,fs+4),center)}
  });
  if(watermark)t(800,c?705:534,'EKSİK BİLGİ · TASLAK',54,{center:true,bold:true});
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1648 '+h+'" preserveAspectRatio="none" role="img" aria-label="Senet '+n.no+'">'+a.join('')+'</svg>';
