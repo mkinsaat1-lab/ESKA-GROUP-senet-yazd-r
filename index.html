@@ -328,7 +328,7 @@ function svg(n, watermark=false,bw=false){
  ctx.font=fs+'px '+sans;let parts=[''];
  for(const word of (addr||'—').split(/\s+/)){const v=(parts.at(-1)+' '+word).trim();if(parts.length===1&&parts[0]&&ctx.measureText(v).width>465)parts.push(word);else parts[parts.length-1]=v}
  field('Adres',parts[0],4);if(parts[1])field('',parts[1],5);
- if(!i)field('Telefon',n.phone,parts[1]?6:5);
+ field('Telefon',!i?n.phone:(c&&i===1?n.avalPhone:n.guarantorPhone),parts[1]?6:5);
  for(const x of [910,1265]){const b=y+dh-45;a.push(`<path d="M${x} ${b}h319" stroke="${ink}" stroke-width="1.7"/>`);t(x+159.5,b+31,(x===910?'1':'2')+'. İmza',Math.min(28,fs+4),center)}
  });
  if(watermark)t(800,c?705:534,'EKSİK BİLGİ · TASLAK',54,{center:true,bold:true});
